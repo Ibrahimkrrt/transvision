@@ -1,0 +1,33 @@
+{
+  "name": "transvision",
+  "version": "0.1.0",
+  "description": "Signals-first Angular i18n with lazy per-namespace loading, ICU plural and interpolation, a pluggable TranslationProvider, and optional in-app Inspect/QA modes and live edit overlay.",
+  "license": "Apache-2.0",
+  "author": "Ibrahimkrrt",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ibrahimkrrt/transvision.git",
+    "directory": "projects/transvision"
+  },
+  "homepage": "https://github.com/Ibrahimkrrt/transvision#readme",
+  "bugs": {
+    "url": "https://github.com/Ibrahimkrrt/transvision/issues"
+  },
+  "keywords": [
+    "angular",
+    "i18n",
+    "translation",
+    "signals",
+    "icu",
+    "localization",
+    "l10n"
+  ],
+  "peerDependencies": {
+    "@angular/core": "^21.2.0",
+    "rxjs": "~7.8.0"
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "sideEffects": false
+}

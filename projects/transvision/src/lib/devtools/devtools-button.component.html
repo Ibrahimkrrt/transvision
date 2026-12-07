@@ -1,0 +1,43 @@
+@if (isDevMode()) {
+  <div class="tv-devtools">
+    <button
+      type="button"
+      class="tv-devtools__toggle"
+      (click)="toggleExpanded()"
+      [attr.aria-expanded]="expanded()"
+      aria-label="TransVision DevTools"
+    >
+      🛠
+    </button>
+
+    @if (expanded()) {
+      <div class="tv-devtools__panel" role="dialog" aria-label="TransVision DevTools">
+        <div class="tv-devtools__modes" role="group" aria-label="Mode i18n">
+          @for (mode of modes; track mode) {
+            <button
+              type="button"
+              class="tv-devtools__mode-btn"
+              [class.on]="modeService.mode() === mode"
+              [attr.aria-pressed]="modeService.mode() === mode"
+              (click)="selectMode(mode)"
+            >
+              {{ mode }}
+            </button>
+          }
+        </div>
+        <div class="tv-devtools__row">
+          <span>Langue</span>
+          <span>{{ t.currentLanguage()() }}</span>
+        </div>
+        <div class="tv-devtools__row">
+          <span>Namespaces</span>
+          <span>{{ t.loadedNamespaces().join(', ') || '—' }}</span>
+        </div>
+        <div class="tv-devtools__row">
+          <span>Clés manquantes</span>
+          <span>{{ t.missingKeyCount() }}</span>
+        </div>
+      </div>
+    }
+  </div>
+}

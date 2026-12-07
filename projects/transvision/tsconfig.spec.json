@@ -1,0 +1,24 @@
+/* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
+/* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "outDir": "../../out-tsc/spec",
+    "types": ["vitest/globals"],
+    // Local override of the root's dist-mapped "transvision"/"transvision/testing" paths (which
+    // exist so *consuming* projects, e.g. tsconfig.app.json, respect their own rootDir and consume
+    // the built package like a real external module). This project's own test suite needs the
+    // opposite: FakeTranslationProvider's `import ... from 'transvision'` must resolve straight to
+    // source, so `ng test transvision` never depends on a prior `ng build transvision` having run.
+    "paths": {
+      "transvision": ["./src/public-api.ts"],
+      "transvision/testing": ["./testing/src/public-api.ts"]
+    }
+  },
+  "include": [
+    "src/**/*.d.ts",
+    "src/**/*.spec.ts",
+    "testing/src/**/*.d.ts",
+    "testing/src/**/*.spec.ts"
+  ]
+}

@@ -1,0 +1,48 @@
+@if (overlay.activeKey(); as key) {
+  <div class="tv-overlay-backdrop" (click)="cancel()">
+    <div
+      class="tv-overlay"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-label]="'Modifier ' + key"
+      (click)="$event.stopPropagation()"
+    >
+      <h2 class="tv-overlay__title">{{ key }}</h2>
+
+      @if (!t.canSaveMessages()) {
+        <p class="tv-overlay__notice" role="status">
+          Aucun fournisseur de traduction inscriptible n'est configuré — les modifications ne seront
+          pas enregistrées.
+        </p>
+      }
+
+      @for (language of t.availableLanguages(); track language) {
+        <label class="tv-overlay__field">
+          <span>{{ language.toUpperCase() }}</span>
+          <textarea
+            #field
+            rows="2"
+            [value]="drafts()[language] ?? ''"
+            (input)="updateDraft(language, $any($event.target).value)"
+          ></textarea>
+        </label>
+      }
+
+      @if (errorMessage(); as message) {
+        <p class="tv-overlay__error" role="alert">{{ message }}</p>
+      }
+
+      <div class="tv-overlay__actions">
+        <button type="button" class="tv-overlay__cancel" (click)="cancel()">Annuler</button>
+        <button
+          type="button"
+          class="tv-overlay__save"
+          [disabled]="!t.canSaveMessages() || saving()"
+          (click)="save()"
+        >
+          {{ saving() ? 'Enregistrement…' : 'Enregistrer' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}

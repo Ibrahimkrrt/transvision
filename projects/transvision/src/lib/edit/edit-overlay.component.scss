@@ -1,0 +1,101 @@
+.tv-overlay-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.tv-overlay {
+  width: min(420px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 16px;
+  border-radius: 10px;
+  border: 1px solid #2a2a2a;
+  background: #1a1a1a;
+  color: #fff;
+  font-family: system-ui, sans-serif;
+}
+
+.tv-overlay__title {
+  margin: 0 0 10px;
+  font-size: 15px;
+  word-break: break-all;
+}
+
+.tv-overlay__notice {
+  margin: 0 0 10px;
+  padding: 8px;
+  border-radius: 6px;
+  background: #3a2f14;
+  color: #f0c674;
+  font-size: 12px;
+}
+
+.tv-overlay__field {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 12.5px;
+
+  span {
+    display: block;
+    margin-bottom: 4px;
+    color: #aaa;
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #2a2a2a;
+    background: #111;
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    resize: vertical;
+  }
+}
+
+.tv-overlay__error {
+  margin: 0 0 10px;
+  color: #ff8080;
+  font-size: 12px;
+}
+
+.tv-overlay__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.tv-overlay__cancel,
+.tv-overlay__save {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 6px;
+  border: 1px solid #2a2a2a;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.tv-overlay__cancel {
+  background: transparent;
+  color: #aaa;
+}
+
+.tv-overlay__save {
+  background: #2f6f4f;
+  color: #fff;
+  font-weight: 600;
+
+  &:disabled {
+    background: #2a2a2a;
+    color: #666;
+    cursor: not-allowed;
+  }
+}

@@ -1,0 +1,9 @@
+node_modules
+dist
+out-tsc
+.angular
+coverage
+.vscode/*
+!.vscode/extensions.json
+*.log
+.DS_Store

@@ -1,0 +1,67 @@
+.tv-devtools {
+  position: fixed;
+  right: 12px;
+  bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+  z-index: 30;
+  font-family: system-ui, sans-serif;
+}
+
+.tv-devtools__toggle {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 999px;
+  border: 1px solid #2a2a2a;
+  background: #1a1a1a;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.tv-devtools__panel {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  width: 260px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #2a2a2a;
+  background: #1a1a1a;
+  color: #fff;
+  font-size: 12.5px;
+}
+
+.tv-devtools__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 0;
+
+  & + & {
+    border-top: 1px solid #2a2a2a;
+  }
+}
+
+.tv-devtools__modes {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px 0;
+}
+
+.tv-devtools__mode-btn {
+  min-height: 44px;
+  padding: 0 8px;
+  border-radius: 4px;
+  border: 1px solid #2a2a2a;
+  background: transparent;
+  color: #aaa;
+  text-align: left;
+  font-size: 12.5px;
+  cursor: pointer;
+
+  &.on {
+    background: #2a2a2a;
+    color: #fff;
+  }
+}
