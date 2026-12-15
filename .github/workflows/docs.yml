@@ -21,8 +21,22 @@ jobs:
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            examples/playground/package-lock.json
       - run: npm ci
       - run: npm run docs:build
+      - name: Build library
+        run: npm run build
+      - name: Install playground dependencies
+        working-directory: examples/playground
+        run: npm ci
+      - name: Link built library into playground
+        working-directory: examples/playground
+        run: npm install --no-save --install-links ../../dist/transvision
+      - name: Build playground
+        working-directory: examples/playground
+        run: npm run build
       - name: Configure Pages
         if: github.event_name == 'push'
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0

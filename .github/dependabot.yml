@@ -17,6 +17,17 @@ updates:
         exclude-patterns:
           - '@angular/*'
           - 'ng-packagr'
+  - package-ecosystem: npm
+    directory: '/examples/playground'
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      playground:
+        patterns:
+          - '*'
   - package-ecosystem: github-actions
     directory: '/'
     schedule:
