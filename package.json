@@ -7,6 +7,9 @@
     "test": "ng test transvision --watch=false",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs",
     "postbuild": "cp LICENSE NOTICE README.md dist/transvision/"
   },
   "dependencies": {
@@ -25,6 +28,7 @@
     "ng-packagr": "^21.2.0",
     "prettier": "^3.8.1",
     "typescript": "~5.9.2",
+    "vitepress": "^1.6.4",
     "vitest": "^4.0.8"
   }
 }
