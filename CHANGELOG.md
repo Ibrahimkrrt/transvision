@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Documentation site and StackBlitz playground.
+
 ## [0.1.0] - 2026-12-15
 
 - Initial public release.
