@@ -31,7 +31,7 @@ Pull requests must pass CI (format check, tests, build). Add or update specs for
 
 ## Releases
 
-The maintainer bumps the version in `projects/transvision/package.json` and updates `CHANGELOG.md`, then merges that change. Creating a GitHub Release with the tag `vX.Y.Z` (matching the package version) triggers the release workflow, which runs the tests, builds, and publishes to npm with provenance. Prereleases are published under the `next` dist-tag.
+The maintainer bumps the version in `projects/transvision/package.json` and updates `CHANGELOG.md`, then merges that change. Creating a GitHub Release with the tag `vX.Y.Z` (matching the package version) triggers the release workflow, which runs the tests, builds, and publishes to npm with provenance. Prereleases are published under the `next` dist-tag. Publishing uses npm trusted publishing (OIDC from GitHub Actions), so no npm token is stored in the repository. If the version is already on npm, the workflow skips the publish step.
 
 ## Code of Conduct and security
 
