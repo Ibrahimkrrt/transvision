@@ -8,7 +8,7 @@ Short answers to common questions about missing dev tools, raw keys, server rend
 
 ## Why is the dev tools button not showing?
 
-`<tv-devtools-button />` renders only when Angular is in dev mode. In a production build (`ng build` with the default production configuration) `isDevMode()` is false and the button renders nothing. Also make sure you added both the button and `<tv-edit-overlay />` to a template and imported them in the component.
+`<tv-devtools-button />` renders only when Angular is in dev mode. In a production build (`ng build` with the default production configuration) `isDevMode()` is false and the button renders nothing. Also make sure you added `<tv-devtools-button />` to a template and imported it in the component. The `<tv-edit-overlay />` is not needed for the button, only for Edit mode.
 
 ## Why do I see the raw key or a marker?
 

@@ -18,7 +18,7 @@ import {
           <button
             type="button"
             [class.active]="lang === t.currentLanguage()()"
-            (click)="t.setLanguage(lang)"
+            (click)="switchLanguage(lang)"
           >
             {{ lang }}
           </button>
@@ -30,9 +30,18 @@ import {
       <p [tvEditable]="'home.tagline'">{{ t.translate('home.tagline') }}</p>
 
       <div class="stepper">
-        <button type="button" (click)="count.set(count() - 1)" [disabled]="count() <= 0">-</button>
+        <button
+          type="button"
+          aria-label="Decrease count"
+          (click)="count.set(count() - 1)"
+          [disabled]="count() <= 0"
+        >
+          -
+        </button>
         <span [tvEditable]="'cart.items'">{{ t.translate('cart.items', { count: count() }) }}</span>
-        <button type="button" (click)="count.set(count() + 1)">+</button>
+        <button type="button" aria-label="Increase count" (click)="count.set(count() + 1)">
+          +
+        </button>
       </div>
     </main>
 
@@ -76,5 +85,11 @@ export class App implements OnInit {
   ngOnInit(): void {
     void this.t.loadNamespace('home');
     void this.t.loadNamespace('cart');
+  }
+
+  protected async switchLanguage(lang: string): Promise<void> {
+    this.t.setLanguage(lang);
+    await this.t.loadNamespace('home');
+    await this.t.loadNamespace('cart');
   }
 }

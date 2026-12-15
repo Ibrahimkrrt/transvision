@@ -19,12 +19,12 @@ modeService.setMode(I18nMode.Inspect);
 modeService.mode(); // 'inspect'
 ```
 
-| Mode      | Value       | Behavior on elements marked with `tvEditable`                                                  |
-| --------- | ----------- | ---------------------------------------------------------------------------------------------- |
-| `Runtime` | `'runtime'` | Untouched (default).                                                                           |
-| `Inspect` | `'inspect'` | Adds the `tv-inspect` class, a `data-key` attribute and a `title` tooltip with the key.        |
-| `QA`      | `'qa'`      | Flags keys missing in the current language (resolved only via fallback) with `tv-qa-fallback`. |
-| `Edit`    | `'edit'`    | Adds the `tv-editable` class and `data-key`; clicking the element opens the edit overlay.      |
+| Mode      | Value       | Behavior on elements marked with `tvEditable`                                                                 |
+| --------- | ----------- | ------------------------------------------------------------------------------------------------------------- |
+| `Runtime` | `'runtime'` | Untouched (default).                                                                                          |
+| `Inspect` | `'inspect'` | Adds the `tv-inspect` class, a `data-key` attribute and a `title` tooltip with the key.                       |
+| `QA`      | `'qa'`      | Flags keys with no message in the current language (including keys missing everywhere) with `tv-qa-fallback`. |
+| `Edit`    | `'edit'`    | Adds the `tv-editable` class and `data-key`; clicking the element opens the edit overlay.                     |
 
 In QA mode the flagged element also gets `data-key` and a `title` tooltip (in English) that starts with `Fallback` and names the language and the key.
 
@@ -73,11 +73,11 @@ The dev tools button hides itself outside dev mode, but `tvEditable` and `<tv-ed
 
 The library applies these classes and leaves their look to you:
 
-| Class            | Applied when                                                 |
-| ---------------- | ------------------------------------------------------------ |
-| `tv-inspect`     | Inspect mode, on every `tvEditable` element.                 |
-| `tv-qa-fallback` | QA mode, on an element whose key only resolves via fallback. |
-| `tv-editable`    | Edit mode, on every `tvEditable` element.                    |
+| Class            | Applied when                                                             |
+| ---------------- | ------------------------------------------------------------------------ |
+| `tv-inspect`     | Inspect mode, on every `tvEditable` element.                             |
+| `tv-qa-fallback` | QA mode, on an element whose key has no message in the current language. |
+| `tv-editable`    | Edit mode, on every `tvEditable` element.                                |
 
 Put these rules in your global stylesheet. Component styles are scoped by view encapsulation and will not match elements you annotate from another component unless you use the right selector.
 
@@ -103,18 +103,18 @@ The dev tools panel and the overlay have their own built-in styles (`tv-devtools
 
 The built-in UI labels are currently in French. The mode buttons show the English mode names.
 
-| French label                                                                                                  | English gloss                                                             | Where                           |
-| ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------- |
-| `Mode i18n`                                                                                                   | i18n mode (accessibility label of the mode group)                         | Dev tools button                |
-| `Langue`                                                                                                      | Language                                                                  | Dev tools button                |
-| `Namespaces`                                                                                                  | Namespaces                                                                | Dev tools button                |
-| `Clés manquantes`                                                                                             | Missing keys                                                              | Dev tools button                |
-| `Modifier <key>`                                                                                              | Edit `<key>` (accessibility label of the dialog)                          | Edit overlay                    |
-| `Aucun fournisseur de traduction inscriptible n'est configuré, les modifications ne seront pas enregistrées.` | No writable translation provider is configured, changes will not be saved | Edit overlay (read-only notice) |
-| `Annuler`                                                                                                     | Cancel                                                                    | Edit overlay                    |
-| `Enregistrer`                                                                                                 | Save                                                                      | Edit overlay                    |
-| `Enregistrement…`                                                                                             | Saving…                                                                   | Edit overlay (while saving)     |
-| `Connectez-vous pour enregistrer cette modification.`                                                         | Sign in to save this change                                               | Edit overlay (401 error)        |
-| `Échec de l’enregistrement.`                                                                                  | Saving failed                                                             | Edit overlay (other errors)     |
+| French label                                                                                                   | English gloss                                                             | Where                           |
+| -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------- |
+| `Mode i18n`                                                                                                    | i18n mode (accessibility label of the mode group)                         | Dev tools button                |
+| `Langue`                                                                                                       | Language                                                                  | Dev tools button                |
+| `Namespaces`                                                                                                   | Namespaces                                                                | Dev tools button                |
+| `Clés manquantes`                                                                                              | Missing keys                                                              | Dev tools button                |
+| `Modifier <key>`                                                                                               | Edit `<key>` (accessibility label of the dialog)                          | Edit overlay                    |
+| `Aucun fournisseur de traduction inscriptible n'est configuré — les modifications ne seront pas enregistrées.` | No writable translation provider is configured, changes will not be saved | Edit overlay (read-only notice) |
+| `Annuler`                                                                                                      | Cancel                                                                    | Edit overlay                    |
+| `Enregistrer`                                                                                                  | Save                                                                      | Edit overlay                    |
+| `Enregistrement…`                                                                                              | Saving…                                                                   | Edit overlay (while saving)     |
+| `Connectez-vous pour enregistrer cette modification.`                                                          | Sign in to save this change                                               | Edit overlay (401 error)        |
+| `Échec de l’enregistrement.`                                                                                   | Saving failed                                                             | Edit overlay (other errors)     |
 
-In the source, the read-only notice joins its two parts with a dash, shown here as a comma. The Inspect and QA tooltips (`title`) are in English. There is no option to change the labels yet.
+The Inspect and QA tooltips (`title`) are in English. There is no option to change the labels yet.

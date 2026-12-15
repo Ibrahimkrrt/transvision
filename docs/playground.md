@@ -10,9 +10,9 @@ Try Transvision in a small Angular app running in your browser. It uses an in-me
 
 1. Click the floating dev tools button.
 2. Switch to **Inspect** to see the key of each translated element.
-3. Switch to **QA** to flag the message that only resolves through the fallback language.
-4. Switch to **Edit**, click a message and change its text in the overlay.
-5. Use the language switcher to change language, and use the count stepper to see the plural form change.
+3. Use the language switcher to change to French, and use the count stepper to see the plural form change.
+4. Switch to **QA** to flag the message that has no text in French (`home.tagline` exists only in English).
+5. Switch to **Edit**, click a message and change its text in the overlay.
 
 <div class="playground-embed">
   <iframe
@@ -24,7 +24,7 @@ Try Transvision in a small Angular app running in your browser. It uses an in-me
 
 [Open in StackBlitz](https://stackblitz.com/github/Ibrahimkrrt/transvision/tree/main/examples/playground?file=src/app/app.ts)
 
-The embed loads the playground from the `main` branch, so it works once this change is merged.
+The embed loads the playground from the `main` branch.
 
 <style scoped>
 .playground-embed {

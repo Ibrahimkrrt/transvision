@@ -33,7 +33,7 @@ Notes:
 
 - Throws if the key has no namespace (no dot).
 - Throws if a plural lacks the `other` branch.
-- A missing key is recorded and reported through `onMissingKey` only once its namespace has loaded.
+- A missing key is recorded and reported through `onMissingKey` only once its namespace has loaded for the current or the fallback language.
 
 ```ts
 t.translate('common.greeting', { name: 'Ada' });

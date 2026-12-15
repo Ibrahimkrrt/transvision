@@ -61,6 +61,8 @@ Malformed messages throw rather than render something wrong: an unmatched `{`, m
 - Number, date and time argument formats
 - Escaping of literal braces
 
+An unsupported argument such as `{g, select, ...}` or `{n, number}` does not throw. It is looked up as a parameter name and renders as an empty string.
+
 ::: warning
 Because literal braces cannot be escaped, a `{` in a message is always parsed as a placeholder.
 :::
