@@ -33,7 +33,18 @@ export default defineConfig({
         ],
       },
       { text: 'Playground', items: [{ text: 'Playground', link: '/playground' }] },
-      { text: 'API', items: [{ text: 'API overview', link: '/api/' }] },
+      {
+        text: 'API',
+        items: [
+          { text: 'API overview', link: '/api/' },
+          { text: 'provideTranslation', link: '/api/provide-translation' },
+          { text: 'TranslationFacade', link: '/api/translation-facade' },
+          { text: 'TranslationProvider', link: '/api/translation-provider' },
+          { text: 'I18nModeService and I18nMode', link: '/api/i18n-mode' },
+          { text: 'Components and directive', link: '/api/components' },
+          { text: 'Testing', link: '/api/testing' },
+        ],
+      },
     ],
     editLink: {
       pattern: 'https://github.com/Ibrahimkrrt/transvision/edit/main/docs/:path',

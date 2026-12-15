@@ -87,4 +87,4 @@ t.setLanguage('fr');
 | `canSaveMessages()`                       | Whether the provider implements `saveMessage`.      |
 | `saveMessage(key, language, value)`       | Save through the provider, returns an `Observable`. |
 
-See the [API overview](/api/) for more.
+See the [TranslationFacade reference](/api/translation-facade) for more.
