@@ -1,6 +1,6 @@
 {
   "name": "transvision",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Signals-first Angular i18n with lazy per-namespace loading, ICU plural and interpolation, a pluggable TranslationProvider, and optional in-app Inspect/QA modes and live edit overlay.",
   "license": "Apache-2.0",
   "author": "Ibrahimkrrt",
