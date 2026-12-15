@@ -170,4 +170,10 @@ describe('TvEditableDirective', () => {
 
     expect(heading.classList.contains('tv-qa-fallback')).toBe(false);
   });
+
+  it('injects the default mode styles once the directive is created', () => {
+    setup();
+
+    expect(document.getElementById('tv-mode-styles')).not.toBeNull();
+  });
 });

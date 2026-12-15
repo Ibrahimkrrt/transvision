@@ -7,27 +7,143 @@
 }
 
 .tv-devtools__toggle {
-  min-width: 44px;
-  min-height: 44px;
+  position: relative;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   border-radius: 999px;
-  border: 1px solid #2a2a2a;
-  background: #1a1a1a;
-  color: #fff;
-  font-size: 18px;
+  border: 1px solid var(--tv-line, #343b4d);
+  background: var(--tv-surface, #1b1f2a);
+  color: var(--tv-text, #eef0f5);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
+}
+
+.tv-devtools__dot {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--tv-surface, #1b1f2a);
+  background: var(--tv-text, #eef0f5);
+
+  &[data-mode='inspect'] {
+    background: var(--tv-inspect, #3d7ff5);
+  }
+
+  &[data-mode='edit'] {
+    background: var(--tv-edit, #c2389a);
+  }
+
+  &[data-mode='qa'] {
+    background: var(--tv-qa, #e8a317);
+  }
+}
+
+.tv-devtools__toggle:focus-visible,
+.tv-devtools__mode-btn:focus-visible {
+  outline: 2px solid var(--tv-text, #eef0f5);
+  outline-offset: 2px;
 }
 
 .tv-devtools__panel {
   position: absolute;
   right: 0;
   bottom: calc(100% + 8px);
-  width: 260px;
-  padding: 10px 12px;
+  width: 280px;
+  box-sizing: border-box;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--tv-line, #343b4d);
+  background: var(--tv-surface, #1b1f2a);
+  color: var(--tv-text, #eef0f5);
+  font-size: 13px;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 35%);
+}
+
+.tv-devtools__modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.tv-devtools__mode-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 10px;
   border-radius: 8px;
-  border: 1px solid #2a2a2a;
-  background: #1a1a1a;
-  color: #fff;
-  font-size: 12.5px;
+  border: 1px solid var(--tv-line, #343b4d);
+  background: transparent;
+  color: var(--tv-muted, #9aa3b8);
+  font-family: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+
+  &.on {
+    background: var(--tv-raised, #252a38);
+    color: var(--tv-text, #eef0f5);
+    border-color: var(--tv-text, #eef0f5);
+
+    &[data-mode='inspect'] {
+      border-color: var(--tv-inspect, #3d7ff5);
+    }
+
+    &[data-mode='edit'] {
+      border-color: var(--tv-edit, #c2389a);
+    }
+
+    &[data-mode='qa'] {
+      border-color: var(--tv-qa, #e8a317);
+    }
+  }
+}
+
+.tv-devtools__swatch {
+  box-sizing: border-box;
+  flex: none;
+  width: 18px;
+  height: 12px;
+}
+
+.tv-devtools__swatch--runtime {
+  height: 2px;
+  width: 12px;
+  margin: 5px 3px;
+  border-radius: 1px;
+  background: var(--tv-muted, #9aa3b8);
+}
+
+.tv-devtools__swatch--inspect {
+  border: 1.5px dashed var(--tv-inspect, #3d7ff5);
+}
+
+.tv-devtools__swatch--edit {
+  border: 1.5px solid var(--tv-edit, #c2389a);
+}
+
+.tv-devtools__swatch--qa {
+  height: 6px;
+  margin: 3px 0;
+  background-color: var(--tv-qa, #e8a317);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='6' viewBox='0 0 18 6'%3E%3Cpath d='M0 3 Q2.25 0 4.5 3 T9 3 T13.5 3 T18 3' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E")
+    no-repeat 0 0 / 18px 6px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='6' viewBox='0 0 18 6'%3E%3Cpath d='M0 3 Q2.25 0 4.5 3 T9 3 T13.5 3 T18 3' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E")
+    no-repeat 0 0 / 18px 6px;
+}
+
+.tv-devtools__hint {
+  margin: 10px 0;
+  color: var(--tv-muted, #9aa3b8);
+  font-size: 12px;
+  line-height: 1.4;
+  min-height: calc(2 * 1.4em);
 }
 
 .tv-devtools__row {
@@ -35,33 +151,20 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 4px 0;
+  padding: 6px 0;
 
+  .tv-devtools__hint + &,
   & + & {
-    border-top: 1px solid #2a2a2a;
+    border-top: 1px solid var(--tv-line, #343b4d);
   }
 }
 
-.tv-devtools__modes {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 4px 0;
+.tv-devtools__value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
-.tv-devtools__mode-btn {
-  min-height: 44px;
-  padding: 0 8px;
-  border-radius: 4px;
-  border: 1px solid #2a2a2a;
-  background: transparent;
-  color: #aaa;
-  text-align: left;
-  font-size: 12.5px;
-  cursor: pointer;
-
-  &.on {
-    background: #2a2a2a;
-    color: #fff;
-  }
+.tv-devtools__value--warn {
+  color: var(--tv-qa, #e8a317);
+  font-weight: 600;
 }

@@ -71,50 +71,64 @@ The dev tools button hides itself outside dev mode, but `tvEditable` and `<tv-ed
 
 ## Styling with `tv-*` classes
 
-The library applies these classes and leaves their look to you:
+The library ships default "proof marks", so switching modes shows something right away. `tvEditable` injects one `<style id="tv-mode-styles">` into `document.head` the first time it is created. You do not need to add any CSS.
 
-| Class            | Applied when                                                             |
-| ---------------- | ------------------------------------------------------------------------ |
-| `tv-inspect`     | Inspect mode, on every `tvEditable` element.                             |
-| `tv-qa-fallback` | QA mode, on an element whose key has no message in the current language. |
-| `tv-editable`    | Edit mode, on every `tvEditable` element.                                |
+| Class            | Applied when                                                             | Default mark                                |
+| ---------------- | ------------------------------------------------------------------------ | ------------------------------------------- |
+| `tv-inspect`     | Inspect mode, on every `tvEditable` element.                             | Dashed blue outline.                        |
+| `tv-editable`    | Edit mode, on every `tvEditable` element.                                | Solid magenta outline.                      |
+| `tv-qa-fallback` | QA mode, on an element whose key has no message in the current language. | Wavy amber underline, like a spell checker. |
 
-Put these rules in your global stylesheet. Component styles are scoped by view encapsulation and will not match elements you annotate from another component unless you use the right selector.
+The colours come from CSS custom properties:
+
+| Variable       | Default   | Used for                         |
+| -------------- | --------- | -------------------------------- |
+| `--tv-inspect` | `#3d7ff5` | Inspect outline                  |
+| `--tv-edit`    | `#c2389a` | Edit outline and the save button |
+| `--tv-qa`      | `#e8a317` | QA underline and missing count   |
+| `--tv-surface` | `#1b1f2a` | Panel and dialog background      |
+| `--tv-raised`  | `#252a38` | Selected mode and inputs         |
+| `--tv-line`    | `#343b4d` | Borders and dividers             |
+| `--tv-text`    | `#eef0f5` | Main text                        |
+| `--tv-muted`   | `#9aa3b8` | Secondary text                   |
+
+To change them, set the variables on `:root`:
 
 ```css
-.tv-inspect {
-  outline: 1px dashed #3b82f6;
-}
-
-.tv-qa-fallback {
-  outline: 2px solid #f59e0b;
-  background: rgb(245 158 11 / 12%);
-}
-
-.tv-editable {
-  outline: 1px dashed #10b981;
-  cursor: pointer;
+:root {
+  --tv-inspect: #0ea5e9;
+  --tv-qa: #f97316;
 }
 ```
 
-The dev tools panel and the overlay have their own built-in styles (`tv-devtools`, `tv-devtools__*`, `tv-overlay`, `tv-overlay__*`).
+Or write your own rule. Every default selector is wrapped in `:where()`, so it has zero specificity and any rule of yours wins, wherever it sits in the cascade:
 
-## UI labels (currently French)
+```css
+.tv-inspect {
+  outline: 1px dotted hotpink;
+}
+```
 
-The built-in UI labels are currently in French. The mode buttons show the English mode names.
+If your app uses a Content Security Policy with a nonce, provide it through Angular's `CSP_NONCE` token and the injected style element gets the same nonce.
 
-| French label                                                                                                   | English gloss                                                             | Where                           |
-| -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------- |
-| `Mode i18n`                                                                                                    | i18n mode (accessibility label of the mode group)                         | Dev tools button                |
-| `Langue`                                                                                                       | Language                                                                  | Dev tools button                |
-| `Namespaces`                                                                                                   | Namespaces                                                                | Dev tools button                |
-| `Clés manquantes`                                                                                              | Missing keys                                                              | Dev tools button                |
-| `Modifier <key>`                                                                                               | Edit `<key>` (accessibility label of the dialog)                          | Edit overlay                    |
-| `Aucun fournisseur de traduction inscriptible n'est configuré — les modifications ne seront pas enregistrées.` | No writable translation provider is configured, changes will not be saved | Edit overlay (read-only notice) |
-| `Annuler`                                                                                                      | Cancel                                                                    | Edit overlay                    |
-| `Enregistrer`                                                                                                  | Save                                                                      | Edit overlay                    |
-| `Enregistrement…`                                                                                              | Saving…                                                                   | Edit overlay (while saving)     |
-| `Connectez-vous pour enregistrer cette modification.`                                                          | Sign in to save this change                                               | Edit overlay (401 error)        |
-| `Échec de l’enregistrement.`                                                                                   | Saving failed                                                             | Edit overlay (other errors)     |
+```ts
+providers: [{ provide: CSP_NONCE, useValue: 'your-nonce' }];
+```
+
+The dev tools panel doubles as the legend: each mode button shows a swatch of its mark, and a hint line explains the active mode. The panel and the overlay have their own built-in styles (`tv-devtools`, `tv-devtools__*`, `tv-overlay`, `tv-overlay__*`).
+
+## UI labels
+
+The built-in UI labels are in English. There is no option to change them yet.
+
+| Label                                                                           | Where                           |
+| ------------------------------------------------------------------------------- | ------------------------------- |
+| `Transvision dev tools`, `Mode`, `Language`, `Namespaces`, `Missing keys`       | Dev tools button                |
+| `Runtime`, `Inspect`, `Edit`, `QA`                                              | Mode buttons                    |
+| `Edit <key>` (accessibility label of the dialog)                                | Edit overlay                    |
+| `No writable translation provider is configured, so changes will not be saved.` | Edit overlay (read-only notice) |
+| `Cancel`, `Save`, `Saving…`                                                     | Edit overlay                    |
+| `Sign in to save this change.`                                                  | Edit overlay (401 error)        |
+| `Saving failed.`                                                                | Edit overlay (other errors)     |
 
 The Inspect and QA tooltips (`title`) are in English. There is no option to change the labels yet.
