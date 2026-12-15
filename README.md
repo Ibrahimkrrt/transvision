@@ -1,6 +1,6 @@
 # Transvision
 
-[![CI](https://github.com/Ibrahimkrrt/transvision/actions/workflows/ci.yml/badge.svg)](https://github.com/Ibrahimkrrt/transvision/actions/workflows/ci.yml) [![npm](https://img.shields.io/npm/v/transvision)](https://www.npmjs.com/package/transvision) [![license](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![CI](https://github.com/Ibrahimkrrt/transvision/actions/workflows/ci.yml/badge.svg)](https://github.com/Ibrahimkrrt/transvision/actions/workflows/ci.yml) [![npm](https://img.shields.io/npm/v/transvision)](https://www.npmjs.com/package/transvision) [![license](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/Ibrahimkrrt/transvision/blob/main/LICENSE) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/Ibrahimkrrt/transvision/badge)](https://scorecard.dev/viewer/?uri=github.com/Ibrahimkrrt/transvision) [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/ibrahimkrrt)
 
 Signals-first i18n for Angular. Translations are loaded lazily per namespace, messages support ICU-style plural and interpolation, and a pluggable `TranslationProvider` lets you back it with any source (HTTP API, static JSON, a CMS). It also ships optional in-app dev tooling: Inspect and QA modes that annotate translated elements, and a live edit overlay for saving a message through your provider.
 
@@ -174,8 +174,12 @@ Angular 21 and later (standalone, signals-based APIs).
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Please also read the [Code of Conduct](CODE_OF_CONDUCT.md) and the [Security Policy](SECURITY.md).
+See [CONTRIBUTING.md](https://github.com/Ibrahimkrrt/transvision/blob/main/CONTRIBUTING.md). Please also read the [Code of Conduct](https://github.com/Ibrahimkrrt/transvision/blob/main/CODE_OF_CONDUCT.md) and the [Security Policy](https://github.com/Ibrahimkrrt/transvision/blob/main/SECURITY.md).
+
+## Support
+
+Transvision is free and open source. If it saves you time, you can [buy me a coffee](https://buymeacoffee.com/ibrahimkrrt) ☕. It keeps the project going.
 
 ## License
 
-[Apache-2.0](LICENSE)
+[Apache-2.0](https://github.com/Ibrahimkrrt/transvision/blob/main/LICENSE)
