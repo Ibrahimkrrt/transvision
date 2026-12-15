@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 - Documentation site and StackBlitz playground.
+- Default styles for Inspect, Edit and QA modes, customisable with CSS variables.
+- Redesigned dev tools panel with English labels and a legend for each mode.
+- Edit overlay text in English.
 
 ## [0.1.0] - 2026-12-15
 

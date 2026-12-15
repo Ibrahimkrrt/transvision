@@ -115,7 +115,7 @@ describe('EditOverlayComponent', () => {
     fixture.detectChanges();
 
     const message = compiled.querySelector('.tv-overlay__error')?.textContent ?? '';
-    expect(message).toContain('Connectez-vous');
+    expect(message).toContain('Sign in');
     expect(message).not.toContain('Http failure response');
   });
 
@@ -136,9 +136,7 @@ describe('EditOverlayComponent', () => {
     await fixture.whenStable();
     fixture.detectChanges();
 
-    expect(compiled.querySelector('.tv-overlay__error')?.textContent).toContain(
-      'Échec de l’enregistrement',
-    );
+    expect(compiled.querySelector('.tv-overlay__error')?.textContent).toContain('Saving failed');
   });
 
   it('cancel closes without saving', async () => {

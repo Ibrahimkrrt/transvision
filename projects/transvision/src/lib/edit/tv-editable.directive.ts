@@ -1,4 +1,5 @@
 import {
+  CSP_NONCE,
   DOCUMENT,
   Directive,
   ElementRef,
@@ -12,6 +13,7 @@ import { I18nMode } from '../models/i18n-mode';
 import { I18nModeService } from '../mode/i18n-mode.service';
 import { TranslationFacade } from '../translation-facade';
 import { EditOverlayService } from './edit-overlay.service';
+import { ensureModeStyles } from './mode-styles';
 
 const MODE_CLASSES = ['tv-editable', 'tv-inspect', 'tv-qa-fallback'] as const;
 
@@ -47,9 +49,10 @@ export class TvEditableDirective implements OnDestroy {
   };
 
   constructor() {
+    ensureModeStyles(this.document, inject(CSP_NONCE, { optional: true }));
     this.document.addEventListener('click', this.onCapturedClick, true);
 
-    // Runtime: untouched. Edit: dashed outline, click opens the editor (see onCapturedClick).
+    // Runtime: untouched. Edit: solid outline, click opens the editor (see onCapturedClick).
     // Inspect: read-only — outline + a native title tooltip showing the key, clicks behave
     // normally (no navigation-blocking, unlike Edit). QA: flags a key that's only resolving via
     // the fallback language for whoever is currently viewing it — the element still renders the

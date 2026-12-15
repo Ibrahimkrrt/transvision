@@ -81,9 +81,9 @@ export class EditOverlayComponent {
   private describeSaveError(error: unknown): string {
     const status = (error as { status?: unknown } | null)?.status;
     if (status === 401) {
-      return 'Connectez-vous pour enregistrer cette modification.';
+      return 'Sign in to save this change.';
     }
-    return 'Échec de l’enregistrement.';
+    return 'Saving failed.';
   }
 
   protected cancel(): void {
