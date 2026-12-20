@@ -46,7 +46,11 @@ function formatPlaceholder(inner: string, params: Record<string, unknown>, local
   if (pluralMatch) {
     const paramName = pluralMatch[1];
     const clausesSource = pluralMatch[2];
-    const count = Number(params[paramName]);
+    const rawCount = params[paramName];
+    const count = rawCount === null || rawCount === '' ? NaN : Number(rawCount);
+    if (!Number.isFinite(count)) {
+      return '';
+    }
     return formatPlural(count, clausesSource, params, locale);
   }
 

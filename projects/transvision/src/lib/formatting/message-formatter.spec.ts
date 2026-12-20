@@ -50,4 +50,31 @@ describe('formatMessage', () => {
   it('throws when a plural block has no "other" clause', () => {
     expect(() => formatMessage('{count, plural, one {# article}}', { count: 5 }, 'fr')).toThrow();
   });
+
+  const itemsPlural = '{count, plural, one {# item} other {# items}}';
+
+  it('renders an empty string when the plural param is missing', () => {
+    expect(formatMessage(itemsPlural, {}, 'en')).toBe('');
+    expect(formatMessage(itemsPlural, undefined, 'en')).toBe('');
+  });
+
+  it('keeps the surrounding text when the plural param is missing', () => {
+    expect(formatMessage(`Cart: ${itemsPlural}!`, undefined, 'en')).toBe('Cart: !');
+  });
+
+  it('renders an empty string when the plural param is null', () => {
+    expect(formatMessage(itemsPlural, { count: null }, 'en')).toBe('');
+  });
+
+  it('renders an empty string when the plural param is not numeric', () => {
+    expect(formatMessage(itemsPlural, { count: 'abc' }, 'en')).toBe('');
+  });
+
+  it('renders an empty string when the plural param is an empty string', () => {
+    expect(formatMessage(itemsPlural, { count: '' }, 'en')).toBe('');
+  });
+
+  it('still resolves a numeric string plural param', () => {
+    expect(formatMessage(itemsPlural, { count: '3' }, 'en')).toBe('3 items');
+  });
 });
