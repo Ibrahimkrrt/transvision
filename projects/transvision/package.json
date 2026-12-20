@@ -24,7 +24,7 @@
     "l10n"
   ],
   "peerDependencies": {
-    "@angular/core": "^21.2.0",
+    "@angular/core": "^21.2.0 || ^22.0.0",
     "rxjs": "~7.8.0"
   },
   "dependencies": {
