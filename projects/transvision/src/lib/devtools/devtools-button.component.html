@@ -35,6 +35,56 @@
           }
         </div>
         <p class="tv-devtools__hint" aria-live="polite">{{ hint() }}</p>
+        @if (isQa()) {
+          <section class="tv-devtools__qa" aria-label="QA issues">
+            <h2 class="tv-devtools__qa-title">Issues</h2>
+            <p class="tv-devtools__sr" aria-live="polite">{{ qaSummary() }}</p>
+            @if (qaEntries().length === 0) {
+              <p class="tv-devtools__qa-empty">No issues on this page.</p>
+            } @else {
+              <ul class="tv-devtools__chips" aria-label="Issue counts">
+                @for (chip of qaChips(); track chip.type) {
+                  <li class="tv-devtools__chip" [attr.data-severity]="chip.severity">
+                    {{ chip.count }} {{ chip.label }}
+                  </li>
+                }
+              </ul>
+              <ul #qaList class="tv-devtools__qa-list" aria-label="Issues on this page">
+                @for (entry of qaEntries(); track entry.element; let i = $index) {
+                  <li>
+                    <button
+                      type="button"
+                      class="tv-devtools__qa-item"
+                      [class.on]="current() === i"
+                      [attr.aria-current]="current() === i ? 'true' : null"
+                      [attr.aria-label]="entryName(entry)"
+                      (click)="goTo(i)"
+                    >
+                      <span
+                        class="tv-devtools__qa-dot"
+                        [attr.data-severity]="entry.issues[0].severity"
+                        aria-hidden="true"
+                      ></span>
+                      <span class="tv-devtools__qa-key" aria-hidden="true">{{ entry.key }}</span>
+                      <span class="tv-devtools__qa-label" aria-hidden="true">{{
+                        topIssue(entry)
+                      }}</span>
+                      @if (entry.issues.length > 1) {
+                        <span class="tv-devtools__qa-more" aria-hidden="true"
+                          >+{{ entry.issues.length - 1 }}</span
+                        >
+                      }
+                    </button>
+                  </li>
+                }
+              </ul>
+              <div class="tv-devtools__qa-nav">
+                <button type="button" class="tv-devtools__next" (click)="next()">Next issue</button>
+                <span class="tv-devtools__qa-position">{{ position() }}</span>
+              </div>
+            }
+          </section>
+        }
         <div class="tv-devtools__row">
           <span>Language</span>
           <span class="tv-devtools__value">{{ t.currentLanguage()() }}</span>

@@ -39,9 +39,9 @@ class TvEditableDirective {
 Behavior by mode:
 
 - Runtime: the element is untouched.
-- Inspect: adds class `tv-inspect`, `data-key` and a `title` with the key. Clicks behave normally.
+- Inspect: adds class `tv-inspect`, `data-key` and a themed tooltip with the key (shown on hover and keyboard focus). Clicks behave normally.
 - Edit: adds class `tv-editable` and `data-key`. A click is captured (default prevented, propagation stopped) and opens the editor.
-- QA: if there is no message in the current language, adds class `tv-qa-fallback`, `data-key` and a `title`.
+- QA: checks the message against the current and fallback languages (missing, fallback, placeholder mismatch, plural forms, untranslated). Adds one class per issue (`tv-qa-missing`, `tv-qa-fallback`, `tv-qa-placeholder`, `tv-qa-plural`, `tv-qa-untranslated`), `data-key`, `data-qa-severity` (`error`, `warning` or `info`) and a themed tooltip listing the issues (shown on hover and keyboard focus). Empty or whitespace-only messages count as missing. See [Dev tools](/guide/dev-tools).
 
 ```html
 <h1 tvEditable="home.title">{{ t.translate('home.title') }}</h1>

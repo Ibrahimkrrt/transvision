@@ -189,6 +189,36 @@ describe('TranslationFacade', () => {
     expect(facade.rawMessage('common.save', 'fr')).toBeUndefined();
   });
 
+  it('treats an empty or whitespace-only current message as missing and uses the fallback', async () => {
+    const { facade, fakeProvider } = setup();
+    fakeProvider.seed('common', 'fr', { save: '', cancel: '   ' });
+    fakeProvider.seed('common', 'en', { save: 'Save', cancel: 'Cancel' });
+    await facade.loadNamespace('common');
+
+    expect(facade.translate('common.save')).toBe('Save');
+    expect(facade.translate('common.cancel')).toBe('Cancel');
+  });
+
+  it('returns the raw key and records a missing key when both messages are empty', async () => {
+    const { facade, fakeProvider, onMissingKey } = setup();
+    fakeProvider.seed('common', 'fr', { save: '' });
+    fakeProvider.seed('common', 'en', { save: ' ' });
+    await facade.loadNamespace('common');
+
+    expect(facade.translate('common.save')).toBe('common.save');
+    await Promise.resolve();
+    expect(onMissingKey).toHaveBeenCalledWith('common.save', 'fr');
+    expect(facade.missingKeyCount()).toBe(1);
+  });
+
+  it('rawMessage still returns an empty string as stored', async () => {
+    const { facade, fakeProvider } = setup();
+    fakeProvider.seed('common', 'fr', { save: '' });
+    await facade.loadNamespace('common');
+
+    expect(facade.rawMessage('common.save', 'fr')).toBe('');
+  });
+
   it('loadNamespaceForAllLanguages loads every configured language, not just current+fallback', async () => {
     const { facade, fakeProvider } = setup({ availableLanguages: ['fr', 'en', 'es'] });
     fakeProvider.seed('common', 'es', { save: 'Guardar' });

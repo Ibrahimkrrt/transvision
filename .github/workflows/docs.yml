@@ -38,7 +38,9 @@ jobs:
         run: npm install --no-save --install-links ../../dist/transvision
       - name: Build playground
         working-directory: examples/playground
-        run: npm run build
+        run: npm run build -- --base-href /transvision/playground-app/
+      - name: Add playground to the docs site
+        run: cp -r examples/playground/dist/playground/browser docs/.vitepress/dist/playground-app
       - name: Configure Pages
         if: github.event_name == 'push'
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0

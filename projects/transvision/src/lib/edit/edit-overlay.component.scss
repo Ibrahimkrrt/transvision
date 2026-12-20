@@ -9,6 +9,11 @@
   background: rgba(0, 0, 0, 0.6);
 }
 
+.tv-overlay,
+.tv-overlay * {
+  box-sizing: border-box;
+}
+
 .tv-overlay {
   width: min(420px, 100%);
   max-height: 90vh;

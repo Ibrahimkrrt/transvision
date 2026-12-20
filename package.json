@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "build": "ng build transvision",
+    "start": "ng serve demo",
     "test": "ng test transvision --watch=false",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

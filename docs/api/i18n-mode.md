@@ -17,12 +17,12 @@ enum I18nMode {
 }
 ```
 
-| Member    | Value       | Meaning                                                          |
-| --------- | ----------- | ---------------------------------------------------------------- |
-| `Runtime` | `'runtime'` | Normal behavior. Elements are untouched.                         |
-| `Inspect` | `'inspect'` | Read-only: shows keys on `tvEditable` elements.                  |
-| `Edit`    | `'edit'`    | Clicking a `tvEditable` element opens the editor.                |
-| `QA`      | `'qa'`      | Flags elements whose key has no message in the current language. |
+| Member    | Value       | Meaning                                            |
+| --------- | ----------- | -------------------------------------------------- |
+| `Runtime` | `'runtime'` | Normal behavior. Elements are untouched.           |
+| `Inspect` | `'inspect'` | Read-only: shows keys on `tvEditable` elements.    |
+| `Edit`    | `'edit'`    | Clicking a `tvEditable` element opens the editor.  |
+| `QA`      | `'qa'`      | Flags translation issues on `tvEditable` elements. |
 
 See [Dev tools](/guide/dev-tools) for what each mode does.
 
