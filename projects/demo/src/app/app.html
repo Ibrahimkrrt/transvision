@@ -1,0 +1,134 @@
+<header class="site-header">
+  <div class="container bar">
+    <a class="brand" href="#top" [tvEditable]="'common.brand'">{{ t.translate('common.brand') }}</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#story" [tvEditable]="'common.navStory'">{{ t.translate('common.navStory') }}</a>
+      <a href="#features" [tvEditable]="'common.navFeatures'">{{
+        t.translate('common.navFeatures')
+      }}</a>
+      <a href="#shop" [tvEditable]="'common.navShop'">{{ t.translate('common.navShop') }}</a>
+    </nav>
+    <div class="lang" role="group" [attr.aria-label]="t.translate('common.language')">
+      @for (lang of t.availableLanguages(); track lang) {
+        <button
+          type="button"
+          [class.active]="lang === t.currentLanguage()()"
+          (click)="switchLanguage(lang)"
+        >
+          {{ lang }}
+        </button>
+      }
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow" [tvEditable]="'landing.eyebrow'">{{ t.translate('landing.eyebrow') }}</p>
+        <h1 [tvEditable]="'landing.title'">{{ t.translate('landing.title') }}</h1>
+        <p class="lead" [tvEditable]="'landing.subtitle'">{{ t.translate('landing.subtitle') }}</p>
+        <p class="greeting" [tvEditable]="'landing.greeting'">
+          {{ t.translate('landing.greeting', { name: 'Ada' }) }}
+        </p>
+        <p class="promo" [tvEditable]="'landing.promo'">{{ t.translate('landing.promo') }}</p>
+        <a class="btn" href="#shop" [tvEditable]="'landing.cta'">{{
+          t.translate('landing.cta')
+        }}</a>
+      </div>
+      <aside class="howto" aria-labelledby="howto-title">
+        <h2 id="howto-title" [tvEditable]="'common.howTo'">{{ t.translate('common.howTo') }}</h2>
+        <p [tvEditable]="'common.howToBody'">{{ t.translate('common.howToBody') }}</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="features" class="section">
+    <div class="container">
+      <h2 [tvEditable]="'landing.featuresTitle'">{{ t.translate('landing.featuresTitle') }}</h2>
+      <div class="grid">
+        @for (f of features; track f) {
+          <article class="card">
+            <h3 [tvEditable]="'landing.' + f + 'Title'">
+              {{ t.translate('landing.' + f + 'Title') }}
+            </h3>
+            <p [tvEditable]="'landing.' + f + 'Body'">{{ t.translate('landing.' + f + 'Body') }}</p>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="story" class="section alt">
+    <div class="container narrow">
+      <h2 [tvEditable]="'landing.storyTitle'">{{ t.translate('landing.storyTitle') }}</h2>
+      <p [tvEditable]="'landing.storyBody'">{{ t.translate('landing.storyBody') }}</p>
+    </div>
+  </section>
+
+  <section id="shop" class="section">
+    <div class="container">
+      <h2 [tvEditable]="'shop.title'">{{ t.translate('shop.title') }}</h2>
+      <p class="muted" [tvEditable]="'shop.intro'">{{ t.translate('shop.intro') }}</p>
+      <div class="grid three">
+        @for (bag of bags; track bag.id) {
+          <article class="card product">
+            <h3 [tvEditable]="'shop.' + bag.id + 'Name'">
+              {{ t.translate('shop.' + bag.id + 'Name') }}
+            </h3>
+            <p [tvEditable]="'shop.' + bag.id + 'Notes'">
+              {{ t.translate('shop.' + bag.id + 'Notes') }}
+            </p>
+            <p class="price" [tvEditable]="'shop.price'">
+              {{ t.translate('shop.price', { price: money(bag.price) }) }}
+            </p>
+            <div class="stepper">
+              <button
+                type="button"
+                class="ghost"
+                [disabled]="quantities()[bag.id] === 0"
+                [attr.aria-label]="t.translate('shop.remove')"
+                (click)="change(bag.id, -1)"
+              >
+                -
+              </button>
+              <span class="qty">{{ quantities()[bag.id] }}</span>
+              <button
+                type="button"
+                [attr.aria-label]="t.translate('shop.add')"
+                (click)="change(bag.id, 1)"
+              >
+                +
+              </button>
+            </div>
+          </article>
+        }
+      </div>
+
+      <div class="cart" aria-live="polite">
+        <strong [tvEditable]="'shop.items'">{{
+          t.translate('shop.items', { count: totalCount() })
+        }}</strong>
+        <span [tvEditable]="'shop.total'">{{
+          t.translate('shop.total', { total: money(totalPrice()) })
+        }}</span>
+      </div>
+      <p class="muted small" [tvEditable]="'shop.shippingNote'">
+        {{ t.translate('shop.shippingNote') }}
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p [tvEditable]="'common.footerTagline'">{{ t.translate('common.footerTagline') }}</p>
+    <p class="small" [tvEditable]="'common.footerRights'">
+      {{ t.translate('common.footerRights') }}
+    </p>
+  </div>
+</footer>
+
+<tv-devtools-button />
+<tv-edit-overlay />

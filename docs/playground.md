@@ -16,15 +16,15 @@ Try Transvision in a small Angular app running in your browser. It uses an in-me
 
 <div class="playground-embed">
   <iframe
-    src="https://stackblitz.com/github/Ibrahimkrrt/transvision/tree/main/examples/playground?embed=1&file=src/app/app.ts&hideNavigation=1&view=preview"
+    src="/transvision/playground-app/"
     title="Transvision playground"
     loading="lazy"
   ></iframe>
 </div>
 
-[Open in StackBlitz](https://stackblitz.com/github/Ibrahimkrrt/transvision/tree/main/examples/playground?file=src/app/app.ts)
+<a href="/transvision/playground-app/" target="_blank" rel="noopener">Open the playground in a new tab</a> · [Edit the source in StackBlitz](https://stackblitz.com/github/Ibrahimkrrt/transvision/tree/main/examples/playground?file=src/app/app.ts)
 
-The embed loads the playground from the `main` branch.
+The embed runs the playground built from the `main` branch against the library at the same commit.
 
 <style scoped>
 .playground-embed {

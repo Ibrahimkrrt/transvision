@@ -4,6 +4,7 @@ import { TRANSLATION_CONFIG } from './translation-config.token';
 import { TranslationRepository } from './translation-repository';
 import { TranslationStore } from './translation-store';
 import { formatMessage } from './formatting/message-formatter';
+import { hasText } from './has-text';
 
 function splitKey(key: string): [namespace: string, messageKey: string] {
   const dotIndex = key.indexOf('.');
@@ -28,7 +29,7 @@ export class TranslationFacade {
     const language = this.store.currentLanguage();
 
     const currentMessage = this.store.getMessage(language, namespace, messageKey);
-    if (currentMessage !== undefined) {
+    if (hasText(currentMessage)) {
       return formatMessage(currentMessage, params, language);
     }
 
@@ -37,7 +38,7 @@ export class TranslationFacade {
       namespace,
       messageKey,
     );
-    if (fallbackMessage !== undefined) {
+    if (hasText(fallbackMessage)) {
       return formatMessage(fallbackMessage, params, this.config.fallbackLanguage);
     }
 

@@ -7,6 +7,7 @@ import { TranslationProvider } from '../models/translation-provider';
 import { I18nModeService } from '../mode/i18n-mode.service';
 import { TRANSLATION_CONFIG } from '../translation-config.token';
 import { TranslationFacade } from '../translation-facade';
+import { QaRegistry } from '../qa/qa-registry';
 import { EditOverlayService } from './edit-overlay.service';
 import { TvEditableDirective } from './tv-editable.directive';
 
@@ -19,6 +20,10 @@ import { TvEditableDirective } from './tv-editable.directive';
   `,
 })
 class TestHostComponent {}
+
+function tooltipEl(): HTMLElement | null {
+  return document.getElementById('tv-key-tooltip');
+}
 
 describe('TvEditableDirective', () => {
   // The directive intercepts clicks via a document-level capture listener (see its own comment
@@ -124,7 +129,25 @@ describe('TvEditableDirective', () => {
     expect(siblingListener).toHaveBeenCalledTimes(1);
   });
 
-  it('adds a read-only outline and title tooltip in Inspect mode, without intercepting clicks', () => {
+  it('shows a themed key tooltip on hover in Inspect mode and hides it on leave', () => {
+    const { fixture, heading, modeService } = setup();
+    modeService.setMode(I18nMode.Inspect);
+    fixture.detectChanges();
+
+    heading.dispatchEvent(new MouseEvent('mouseenter'));
+    const tooltip = tooltipEl();
+    expect(tooltip?.getAttribute('role')).toBe('tooltip');
+    expect(tooltip?.hidden).toBe(false);
+    expect(tooltip?.textContent).toContain('list.title');
+    expect(heading.getAttribute('aria-describedby')).toBe('tv-key-tooltip');
+    expect(heading.hasAttribute('title')).toBe(false);
+
+    heading.dispatchEvent(new MouseEvent('mouseleave'));
+    expect(tooltip?.hidden).toBe(true);
+    expect(heading.hasAttribute('aria-describedby')).toBe(false);
+  });
+
+  it('adds a read-only outline in Inspect mode, without intercepting clicks', () => {
     const { fixture, heading, link, modeService, overlay } = setup();
     const siblingListener = vi.fn();
     link.addEventListener('click', siblingListener);
@@ -133,7 +156,7 @@ describe('TvEditableDirective', () => {
     fixture.detectChanges();
 
     expect(heading.classList.contains('tv-inspect')).toBe(true);
-    expect(heading.getAttribute('title')).toBe('list.title');
+    expect(heading.hasAttribute('title')).toBe(false);
 
     link.click();
     expect(siblingListener).toHaveBeenCalledTimes(1);
@@ -155,7 +178,52 @@ describe('TvEditableDirective', () => {
     fixture.detectChanges();
 
     expect(heading.classList.contains('tv-qa-fallback')).toBe(true);
-    expect(heading.getAttribute('title')).toContain('list.title');
+    expect(heading.hasAttribute('title')).toBe(false);
+
+    heading.dispatchEvent(new MouseEvent('mouseenter'));
+    const tooltip = tooltipEl();
+    expect(tooltip?.getAttribute('data-tone')).toBe('qa');
+    expect(tooltip?.textContent).toContain('Fallback');
+    expect(tooltip?.textContent).toContain('list.title');
+    expect(tooltip?.textContent).toContain('No "en" translation');
+  });
+
+  it('shows the tooltip on keyboard focus too', () => {
+    const { fixture, heading, modeService } = setup();
+    modeService.setMode(I18nMode.Inspect);
+    fixture.detectChanges();
+
+    heading.dispatchEvent(new FocusEvent('focusin'));
+
+    expect(tooltipEl()?.textContent).toContain('list.title');
+    heading.dispatchEvent(new FocusEvent('focusout'));
+    expect(tooltipEl()?.hidden).toBe(true);
+  });
+
+  it('shows no tooltip on hover in Runtime or Edit mode', () => {
+    const { fixture, heading, modeService } = setup();
+
+    heading.dispatchEvent(new MouseEvent('mouseenter'));
+    expect(tooltipEl()).toBeNull();
+
+    modeService.setMode(I18nMode.Edit);
+    fixture.detectChanges();
+    heading.dispatchEvent(new MouseEvent('mouseenter'));
+    expect(tooltipEl()).toBeNull();
+  });
+
+  it('does not show a tooltip for a QA element that is not flagged', async () => {
+    const { fixture, heading, modeService, facade } = setup();
+    const provider = TestBed.inject(TranslationProvider) as FakeTranslationProvider;
+    provider.seed('list', 'en', { title: 'Market' });
+    facade.setLanguage('en');
+    await facade.loadNamespace('list');
+    modeService.setMode(I18nMode.QA);
+    fixture.detectChanges();
+
+    heading.dispatchEvent(new MouseEvent('mouseenter'));
+
+    expect(tooltipEl()).toBeNull();
   });
 
   it('does not flag a key in QA mode once it resolves directly in the current language', async () => {
@@ -169,6 +237,61 @@ describe('TvEditableDirective', () => {
     fixture.detectChanges();
 
     expect(heading.classList.contains('tv-qa-fallback')).toBe(false);
+  });
+
+  it('flags an empty current translation as a fallback and a blank one with no fallback as missing', async () => {
+    const { fixture, heading, modeService, facade } = setup();
+    const provider = TestBed.inject(TranslationProvider) as FakeTranslationProvider;
+    provider.seed('list', 'fr', { title: '' });
+    provider.seed('list', 'en', { title: 'Market' });
+    facade.setLanguage('en');
+    await facade.loadNamespace('list');
+    modeService.setMode(I18nMode.QA);
+    fixture.detectChanges();
+    expect(heading.classList.contains('tv-qa-missing')).toBe(false);
+
+    facade.setLanguage('fr');
+    await facade.loadNamespace('list');
+    fixture.detectChanges();
+
+    // Fallback language equals the current one in this setup, so an empty value is Missing.
+    expect(heading.classList.contains('tv-qa-missing')).toBe(true);
+    expect(heading.getAttribute('data-qa-severity')).toBe('error');
+    heading.dispatchEvent(new MouseEvent('mouseenter'));
+    expect(tooltipEl()?.getAttribute('data-tone')).toBe('error');
+    expect(tooltipEl()?.textContent).toContain('Missing');
+  });
+
+  it('registers issues while QA mode is on and clears them on mode change and destroy', async () => {
+    const { fixture, heading, modeService } = setup();
+    const registry = TestBed.inject(QaRegistry);
+
+    modeService.setMode(I18nMode.QA);
+    fixture.detectChanges();
+    expect(registry.entries().map((e) => e.key)).toContain('list.title');
+    expect(registry.entries().find((e) => e.element === heading)?.issues[0].type).toBe('missing');
+
+    modeService.setMode(I18nMode.Inspect);
+    fixture.detectChanges();
+    expect(registry.entries()).toEqual([]);
+
+    modeService.setMode(I18nMode.QA);
+    fixture.detectChanges();
+    expect(registry.entries().length).toBeGreaterThan(0);
+    fixture.destroy();
+    expect(registry.entries()).toEqual([]);
+  });
+
+  it('clears QA classes and severity when leaving QA mode', () => {
+    const { fixture, heading, modeService } = setup();
+    modeService.setMode(I18nMode.QA);
+    fixture.detectChanges();
+    expect(heading.hasAttribute('data-qa-severity')).toBe(true);
+
+    modeService.setMode(I18nMode.Runtime);
+    fixture.detectChanges();
+    expect(heading.hasAttribute('data-qa-severity')).toBe(false);
+    expect(heading.classList.contains('tv-qa-missing')).toBe(false);
   });
 
   it('injects the default mode styles once the directive is created', () => {
