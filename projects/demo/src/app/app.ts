@@ -1,4 +1,11 @@
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import {
+  Component,
+  computed,
+  inject,
+  OnInit,
+  signal,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import {
   DevtoolsButtonComponent,
   EditOverlayComponent,
@@ -16,6 +23,7 @@ interface Bag {
 @Component({
   selector: 'app-root',
   imports: [DevtoolsButtonComponent, EditOverlayComponent, TvEditableDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './app.html',
 })
 export class App implements OnInit {
