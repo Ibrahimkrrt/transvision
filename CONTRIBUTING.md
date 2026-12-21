@@ -31,7 +31,9 @@ Pull requests must pass CI (format check, tests, build). Add or update specs for
 
 ## Releases
 
-The maintainer bumps the version in `projects/transvision/package.json` and updates `CHANGELOG.md`, then merges that change. Creating a GitHub Release with the tag `vX.Y.Z` (matching the package version) triggers the release workflow, which runs the tests, builds, and publishes to npm with provenance. Prereleases are published under the `next` dist-tag. Publishing uses npm trusted publishing (OIDC from GitHub Actions), so no npm token is stored in the repository. If the version is already on npm, the workflow skips the publish step.
+Releases are automated with release-please. Merge pull requests with conventional titles (`feat:`, `fix:`, `perf:`). A release pull request keeps itself up to date with the next version and changelog. Merging it bumps `projects/transvision/package.json`, updates `CHANGELOG.md`, tags `vX.Y.Z`, creates the GitHub Release and publishes to npm with provenance. Publishing uses npm trusted publishing (OIDC from GitHub Actions), so no npm token is stored in the repository. If the version is already on npm, the workflow skips the publish step.
+
+One-time setup: add a `RELEASE_PLEASE_TOKEN` repository secret. Use a fine-grained token limited to this repository with Contents and Pull requests read and write access, so the release pull request triggers CI.
 
 ## Code of Conduct and security
 
